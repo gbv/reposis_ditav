@@ -26,6 +26,21 @@
             </mods:place>
             <mods:displayDate>10/11/1725 [n.s.]</mods:displayDate>
           </mods:originInfo>
+          <mods:originInfo eventType="creation">
+            <mods:place>
+              <mods:placeTerm>Moscow</mods:placeTerm>
+            </mods:place>
+          </mods:originInfo>
+          <mods:originInfo eventType="publication">
+            <mods:place>
+              <mods:placeTerm>Rome</mods:placeTerm>
+            </mods:place>
+          </mods:originInfo>
+          <mods:originInfo>
+            <mods:place>
+              <mods:placeTerm>Lisbon</mods:placeTerm>
+            </mods:place>
+          </mods:originInfo>
           <mods:originInfo eventType="received">
             <mods:agent xlink:type="simple">
               <mods:displayForm>Grimaldo, Marquis of, José</mods:displayForm>

@@ -99,7 +99,7 @@ public class DitavTEIAccumulator implements MCRSolrFileIndexAccumulator {
      * cache miss) and adds the geonameId, the reference and the resolved place name to the Solr
      * document. All resolved coordinates are combined into a single WKT geometry value (a
      * {@code POINT} for one place, a {@code GEOMETRYCOLLECTION} of points for several) so the
-     * single-valued {@code location_common} field type can hold every place of the document.
+     * {@code location_ditav} field type can hold every place of the document.
      * <p>
      * GeoNames resolution is best effort: any failure is logged and must not abort indexing.
      */

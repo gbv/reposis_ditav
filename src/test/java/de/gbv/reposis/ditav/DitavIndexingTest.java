@@ -82,6 +82,11 @@ public class DitavIndexingTest {
             getFieldValue(fields, "ditav.mods.origin.author.facet"));
         assertEquals("Grimaldo, Marquis of, José",
             getFieldValue(fields, "ditav.mods.origin.receipient.facet"));
+        List<String> places = fields.stream()
+            .filter(f -> "ditav.mods.place".equals(f.getAttributeValue("name")))
+            .map(Element::getTextTrim)
+            .toList();
+        assertEquals(List.of("Madrid", "Moscow", "Rome", "Lisbon"), places);
     }
 
     private String getFieldValue(List<Element> fields, String name) {

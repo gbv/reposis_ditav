@@ -223,7 +223,7 @@
   {
     "add-field": {
       "name": "ditav.mods.place",
-      "type": "strings",
+      "type": "text_general",
       "multiValued": true,
       "stored": true,
       "indexed": true
@@ -254,6 +254,21 @@
       "multiValued": true,
       "stored": true,
       "indexed": true
+    }
+  },
+  {
+    "add-field": {
+      "name": "ditav.mods.displayDate.search",
+      "type": "text_general",
+      "multiValued": true,
+      "stored": false,
+      "indexed": true
+    }
+  },
+  {
+    "add-copy-field": {
+      "source": "ditav.mods.displayDate",
+      "dest": "ditav.mods.displayDate.search"
     }
   }
 ]

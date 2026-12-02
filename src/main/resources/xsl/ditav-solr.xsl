@@ -90,10 +90,10 @@
 
     </xsl:for-each>
 
-    <!-- Index place terms from originInfo (created/received) -->
-    <xsl:for-each select="metadata/def.modsContainer/modsContainer/mods:mods/mods:originInfo[@eventType='created' or @eventType='received']/mods:place/mods:placeTerm">
+    <!-- Index place terms from all originInfo events -->
+    <xsl:for-each select="metadata/def.modsContainer/modsContainer/mods:mods/mods:originInfo/mods:place/mods:placeTerm">
       <field name="ditav.mods.place">
-        <xsl:value-of select="text()" />
+        <xsl:value-of select="normalize-space(.)" />
       </field>
     </xsl:for-each>
 
