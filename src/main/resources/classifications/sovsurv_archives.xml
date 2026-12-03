@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mycoreclass xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="MCRClassification.xsd" ID="sovsurv_archives">
+  <label xml:lang="de" text="Archive" description="Liste der Archive" />
+  <label xml:lang="en" text="Archives" description="List of archives" />
+  <label xml:lang="ru" text="Архивы" description="Список архивов" />
+  <label xml:lang="uk" text="Архіви" description="Список архівів" />
+  <label xml:lang="x-uri" text="https://ditav.gbv.de/api/v2/classifications/sovsurv_archives" />
+  <categories>
+    <category ID="NA_IRI_RAN">
+      <label xml:lang="de" text="Nauchnyi arkhiv Instituta Rossiiskoi istorii Rossiiskoi Akademii Nauk (NA IRI RAN), Moskau" />
+      <label xml:lang="en" text="Nauchnyi arkhiv Instituta Rossiiskoi istorii Rossiiskoi Akademii Nauk (NA IRI RAN), Moscow" />
+      <label xml:lang="ru" text="Научный архив Института истории Российской академии наук (НА ИРИ РАН), Москва" />
+      <label xml:lang="uk" text="Науковий архів Інституту історії Російської академії наук (НА ИРИ РАН), Москва" />
+    </category>
+    <category ID="TsDAGO">
+      <label xml:lang="de" text="Tsentralnyi derzhavnyi arkhiv hromads'kykh ob’iednan’ Ukrainy (TsDAGO), Kyiv" />
+      <label xml:lang="en" text="Tsentralnyi derzhavnyi arkhiv hromads'kykh ob’iednan’ Ukrainy (TsDAGO), Kyiv" />
+      <label xml:lang="ru" text="Центральный государственный архив общественных организаций Украины (ЦДАГО), Киев" />
+      <label xml:lang="uk" text="Центральний державний архів громадських об’єднань України (ЦДАГО), Київ" />
+    </category>
+    <category ID="NARB">
+      <label xml:lang="de" text="Natsional’nyi arkhiv Respubliki Belarus’ (NARB), Minsk" />
+      <label xml:lang="en" text="Natsional’nyi arkhiv Respubliki Belarus’ (NARB), Minsk" />
+      <label xml:lang="ru" text="Национальный архив Республики Беларусь (НАРБ), Минск" />
+      <label xml:lang="uk" text="Національний архів Республіки Білорусь (НАРБ), Мінськ" />
+    </category>
+  </categories>
+</mycoreclass>
