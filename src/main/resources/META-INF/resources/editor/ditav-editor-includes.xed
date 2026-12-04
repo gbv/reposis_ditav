@@ -27,12 +27,54 @@
   <!-- ============ admin editor ============== -->
 
   <xed:modify ref="admin.fields">
+    <xed:remove ref="title.complex.repeated" />
+    <xed:remove ref="name.extended.full.repeated" />
+    <xed:include ref="ditav.admin.title-person" after="toc-layout" />
+    <xed:remove ref="language" />
+    <xed:include ref="ditav.admin.language" after="type.of.resource" />
+    <xed:remove ref="abstract.repeated" />
+    <xed:include ref="ditav.admin.abstract" after="subject.complex" />
     <!-- Select edition project -->
     <xed:include ref="{concat(substring-before(/mycoreobject/@ID, '_mods_'), '.edition.admin')}" after="sdnb.repeat" />
     <xed:remove ref="sdnb.repeat" />
     <xed:remove ref="openAIRE" />
     <xed:remove ref="project.repeated" />
   </xed:modify>
+
+  <xed:template id="ditav.admin.title-person">
+    <xed:choose>
+      <xed:when test="substring-before(/mycoreobject/@ID, '_mods_')='sovsurv'">
+        <xed:include ref="sovsurv.title.complex.repeated" />
+        <xed:include ref="sovsurv.person.repeated" />
+      </xed:when>
+      <xed:otherwise>
+        <xed:include ref="title.complex.repeated" />
+        <xed:include ref="name.extended.full.repeated" />
+      </xed:otherwise>
+    </xed:choose>
+  </xed:template>
+
+  <xed:template id="ditav.admin.language">
+    <xed:choose>
+      <xed:when test="substring-before(/mycoreobject/@ID, '_mods_')='sovsurv'">
+        <xed:include ref="sovsurv.language" />
+      </xed:when>
+      <xed:otherwise>
+        <xed:include ref="language" />
+      </xed:otherwise>
+    </xed:choose>
+  </xed:template>
+
+  <xed:template id="ditav.admin.abstract">
+    <xed:choose>
+      <xed:when test="substring-before(/mycoreobject/@ID, '_mods_')='sovsurv'">
+        <xed:include ref="sovsurv.abstract.repeated" />
+      </xed:when>
+      <xed:otherwise>
+        <xed:include ref="abstract.repeated" />
+      </xed:otherwise>
+    </xed:choose>
+  </xed:template>
 
   <xed:template id="gzn.edition.admin">
     <xed:include ref="gzn.edition" />
@@ -62,6 +104,13 @@
       <xed:include ref="ditav.note.original_or_copy" />
       <!-- archive -->
       <xed:include ref="lod_archives" />
+  </xed:template>
+
+  <xed:template id="sovsurv.edition.admin">
+    <xed:if test="/mycoreobject/metadata/def.modsContainer/modsContainer/mods:mods/mods:genre[@type='intern'][@valueURIxEditor='source']">
+      <xed:include ref="sovsurv.document.classification" />
+      <xed:include ref="sovsurv.archive" />
+    </xed:if>
   </xed:template>
 
 
@@ -1408,6 +1457,213 @@
         </div>
       </xed:repeat>
     </fieldset>
+  </xed:template>
+
+  <xed:template id="sovsurv.genres.source">
+    <xed:include ref="genre" />
+    <xed:include ref="sovsurv.title.complex.repeated" />
+    <xed:include ref="sovsurv.person.repeated" />
+    <xed:include ref="date.range.extended.datetimepicker" />
+    <xed:include ref="place" />
+    <xed:include ref="creator.place" />
+    <xed:include ref="geographicAndCartographics" />
+    <xed:include ref="extent" />
+    <xed:include ref="type.of.resource" />
+    <xed:include ref="sovsurv.language" />
+    <xed:include ref="rights" />
+    <xed:include ref="sovsurv.document.classification" />
+    <xed:include ref="sovsurv.archive" />
+    <xed:include ref="shelfmark.repeated" />
+    <xed:include ref="subject.complex" />
+    <xed:include ref="sovsurv.abstract.repeated" />
+    <xed:include ref="comment.complex" />
+    <xed:include ref="related.item.search.of.all.items" />
+    <xed:include ref="project.hidden" />
+  </xed:template>
+
+  <xed:template id="sovsurv.lang.list">
+    <select class="form-control form-control-inline lang-select form-select" data-dlang="de" data-langs="de,en,ru,uk">
+      <xed:choose>
+        <xed:when test="string-length(.) &gt; 0">
+          <option value="{.}" selected="">
+            <xed:output value="." />
+          </option>
+        </xed:when>
+        <xed:otherwise>
+          <option value="de" selected="">
+            <xed:output value="de" />
+          </option>
+        </xed:otherwise>
+      </xed:choose>
+    </select>
+  </xed:template>
+
+  <xed:template id="sovsurv.title.complex.repeated">
+    <fieldset>
+      <legend class="mir-fieldset-legend">
+        <xed:output i18n="mir.title.type" />
+      </legend>
+      <xed:repeat xpath="mods:titleInfo" min="1" max="6">
+        <div class="mir-fieldset-content">
+          <div class="mir-form-group row {$xed-validation-marker}">
+            <label class="col-md-3 col-form-label text-end form-label">
+              <xed:output i18n="mir.language" />
+            </label>
+            <div class="col-md-6">
+              <div class="controls">
+                <xed:bind xpath="@xml:lang" initially="de">
+                  <xed:include ref="sovsurv.lang.list" />
+                </xed:bind>
+                <xed:bind xpath="@type">
+                  <select class="form-control form-control-inline form-select">
+                    <option value="">
+                      <xed:output i18n="mir.title.type.main" />
+                    </option>
+                    <option value="translated">
+                      <xed:output i18n="mir.title.type.translated" />
+                    </option>
+                    <option value="alternative">
+                      <xed:output i18n="mir.title.type.alternative" />
+                    </option>
+                    <option value="abbreviated">
+                      <xed:output i18n="mir.title.type.abbreviated" />
+                    </option>
+                    <option value="uniform">
+                      <xed:output i18n="mir.title.type.uniform" />
+                    </option>
+                  </select>
+                </xed:bind>
+              </div>
+            </div>
+            <mir:help-pmud help-text="{i18n:mir.help.title.complex}" pmud="true" />
+          </div>
+          <mir:textarea xpath="mods:title" rows="2" label="mir.title" help-text="{i18n:mir.help.title}" />
+          <mir:textarea xpath="mods:subTitle" rows="2" label="mir.title.subTitle" help-text="{i18n:mir.help.title.subTitle}" />
+        </div>
+      </xed:repeat>
+    </fieldset>
+  </xed:template>
+
+  <xed:template id="sovsurv.language">
+    <xed:repeat xpath="mods:language" max="5">
+      <div class="mir-form-group row {$xed-validation-marker}">
+        <label class="col-md-3 col-form-label text-end form-label">
+          <xed:output i18n="mir.language" />
+        </label>
+        <div class="col-md-6">
+          <xed:bind xpath="mods:languageTerm[@authority='rfc5646'][@type='code']" initially="de">
+            <div class="controls">
+              <xed:include ref="sovsurv.lang.list" />
+            </div>
+          </xed:bind>
+        </div>
+        <mir:help-pmud help-text="{i18n:mir.help.language}" pmud="true" />
+      </div>
+    </xed:repeat>
+  </xed:template>
+
+  <xed:template id="sovsurv.abstract.repeated">
+    <fieldset>
+      <legend class="mir-fieldset-legend">
+        <xed:output i18n="mir.abstract.text" />
+      </legend>
+      <xed:repeat xpath="mods:abstract" min="1" max="3">
+        <div class="mir-fieldset-content">
+          <div class="mir-form-group row">
+            <label class="col-md-3 col-form-label text-end form-label">
+              <xed:output i18n="mir.abstract.in" />
+            </label>
+            <div class="col-md-6">
+              <xed:bind xpath="@xml:lang" initially="de">
+                <xed:include ref="sovsurv.lang.list" />
+              </xed:bind>
+            </div>
+            <mir:help-pmud help-text="{i18n:mir.help.abstract.language}" pmud="true" />
+          </div>
+          <mir:textfield xpath="@xlink:href" label="mir.abstract.aslink" help-text="{i18n:mir.help.abstract.aslink}" placeholder="{i18n:mir.placeholder.abstract.link}" />
+          <mir:htmlArea xpath="." label="mir.abstract.ortext" help-text="{i18n:mir.help.abstract.ortext}" rows="5" />
+        </div>
+      </xed:repeat>
+    </fieldset>
+  </xed:template>
+
+  <xed:template id="sovsurv.person.repeated">
+    <xed:repeat xpath="mods:name[@type='personal' or not(@type) or (@type='corporate' and not(@authorityURI='{$institutesURI}'))]" min="1" max="100">
+      <xed:bind xpath="@type" initially="personal" />
+      <fieldset class="personExtended_box">
+        <legend class="mir-fieldset-legend hiddenDetail">
+          <xed:bind xpath="mods:displayForm">
+            <div class="mir-form-group row required {$xed-validation-marker}">
+              <xed:bind xpath="..">
+                <div class="col-md-3">
+                  <xed:bind xpath="mods:role/mods:roleTerm[@authority='marcrelator'][@type='code']" initially="aut">
+                    <select class="form-control form-control-inline roleSelect form-select">
+                      <xed:include uri="xslStyle:items2options:classification:editor:-1:children:marcrelator" />
+                    </select>
+                  </xed:bind>
+                </div>
+                <div class="col-md-6 center-vertical">
+                  <xed:include ref="person.fields.noHidden" />
+                  <span class="fas fa-chevron-down expand-item" title="{i18n:translate('mir.help.expand')}" aria-hidden="true"></span>
+                </div>
+                <mir:help-pmud help-text="{i18n:mir.help.name.repeated}" pmud="true" />
+              </xed:bind>
+            </div>
+          </xed:bind>
+        </legend>
+        <div class="mir-fieldset-content personExtended-container d-none">
+          <xed:include ref="nameType" />
+          <mir:textfield xpath="mods:namePart[@type='given']" label="sovsurv.namePart.given" help-text="{i18n:sovsurv.namePart.given.help}" repeat="true" />
+          <mir:textfield xpath="mods:namePart[@type='family']" label="sovsurv.namePart.family" help-text="{i18n:sovsurv.namePart.family.help}" repeat="true" />
+          <mir:textfield xpath="mods:namePart[@type='date']" label="sovsurv.namePart.year_place" help-text="{i18n:sovsurv.namePart.year_place.help}" placeholder="{i18n:sovsurv.namePart.year_place.placeholder}" repeat="true" />
+          <mir:textfield xpath="mods:namePart[@type='termsOfAddress']" label="sovsurv.namePart.nationality" help-text="{i18n:sovsurv.namePart.nationality.help}" repeat="true" />
+          <mir:textfield xpath="mods:affiliation" label="sovsurv.person.profession" help-text="{i18n:sovsurv.person.profession.help}" repeat="true" />
+          <mir:textfield xpath="mods:namePart[@type='other']" label="sovsurv.namePart.sex" help-text="{i18n:sovsurv.namePart.sex.help}" repeat="true" />
+        </div>
+      </fieldset>
+    </xed:repeat>
+  </xed:template>
+
+  <xed:template id="sovsurv.document.classification">
+    <xed:repeat xpath="mods:classification[@authorityURI='https://ditav.gbv.de/api/v2/classifications/sovsurv_document_classification'][@displayLabel='sovsurv_document_classification']" min="1" max="1">
+      <xed:bind xpath="@valueURIxEditor">
+        <div class="mir-form-group row {$xed-validation-marker}">
+          <label class="col-md-3 col-form-label text-end form-label">
+            <xed:output i18n="sovsurv.document.classification.label" />
+          </label>
+          <div class="col-md-6">
+            <select class="form-control form-control-inline form-select">
+              <option value="">
+                <xed:output i18n="mir.select.optional" />
+              </option>
+              <xed:include uri="xslStyle:items2options:classification:editor:-1:children:sovsurv_document_classification" />
+            </select>
+          </div>
+          <mir:help-pmud help-text="{i18n:sovsurv.document.classification.help}" pmud="true" />
+        </div>
+      </xed:bind>
+    </xed:repeat>
+  </xed:template>
+
+  <xed:template id="sovsurv.archive">
+    <xed:repeat xpath="mods:classification[@authorityURI='https://ditav.gbv.de/api/v2/classifications/sovsurv_archives'][@displayLabel='sovsurv_archives']" min="1" max="1">
+      <xed:bind xpath="@valueURIxEditor">
+        <div class="mir-form-group row {$xed-validation-marker}">
+          <label class="col-md-3 col-form-label text-end form-label">
+            <xed:output i18n="sovsurv.archive.label" />
+          </label>
+          <div class="col-md-6">
+            <select class="form-control form-control-inline form-select">
+              <option value="">
+                <xed:output i18n="mir.select.optional" />
+              </option>
+              <xed:include uri="xslStyle:items2options:classification:editor:-1:children:sovsurv_archives" />
+            </select>
+          </div>
+          <mir:help-pmud help-text="{i18n:sovsurv.archive.help}" pmud="true" />
+        </div>
+      </xed:bind>
+    </xed:repeat>
   </xed:template>
 
   <!-- ========== validation ========== -->
