@@ -290,6 +290,12 @@
         <label xml:lang="fr" text="Destinataire" description="Une personne ou une institution recevant une ressource, telle qu'une lettre, un cadeau, une récompense ou un honneur." />
         <label xml:lang="x-miless" text="recipient" />
       </category>
+      <category ID="crp">
+        <label xml:lang="de" text="Korrespondent(in)" description="Eine Person oder Institution, die mit einer anderen Person oder Institution in Verbindung steht, z. B. durch Korrespondenz, Zusammenarbeit oder andere Formen der Kommunikation." />
+        <label xml:lang="en" text="Correspondent" description="Use for a person or organization who is in communication with another person or organization, such as through correspondence, collaboration, or other forms of communication." />
+        <label xml:lang="fr" text="Correspondant" description="Une personne ou une institution qui est en communication avec une autre personne ou institution, par exemple par correspondance, collaboration ou autres formes de communication." />
+        <label xml:lang="x-miless" text="correspondent" />
+      </category>
       <category ID="asn">
         <label xml:lang="de" text="Assoziiert" description="Eine Person oder Institution, die mit einer anderen Person oder Institution verbunden ist, z. B. durch eine persönliche Beziehung, eine Mitgliedschaft oder eine Sponsoring-Beziehung." />
         <label xml:lang="en" text="Associated with" description="Use for a person or organization associated with another person or organization, such as through a personal relationship, membership, or sponsorship relationship." />
