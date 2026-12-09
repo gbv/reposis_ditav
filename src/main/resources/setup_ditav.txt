@@ -1,5 +1,4 @@
 update classification from uri resource:classifications/author_roles.xml
-update classification from uri resource:classifications/ditav_organizations.xml
 update classification from uri resource:classifications/gazin_genres.xml
 update classification from uri resource:classifications/gzn_genres.xml
 update classification from uri resource:classifications/identifier.xml
