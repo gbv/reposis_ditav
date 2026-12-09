@@ -239,9 +239,28 @@
         <label xml:lang="fr" text="Contact des métadonnées" description="Une personne ou une institution principalement responsable de la compilation et de la maintenance de la description originale d'un ensemble de métadonnées (par exemple, un ensemble de métadonnées géospatiales)." />
         <label xml:lang="x-miless" text="metadataContact" />
       </category>
+      <category ID="mod">
+        <label xml:lang="de" text="Moderator(in)" description="A performer contributing to a resource by leading a program (often broadcast) where topics are discussed, usually with participation of experts in fields related to the discussion." />
+        <label xml:lang="en" text="Moderator" description="A performer contributing to a resource by leading a program (often broadcast) where topics are discussed, usually with participation of experts in fields related to the discussion." />
+        <label xml:lang="x-miless" text="moderator" />
+      </category>
+      <category ID="cmm">
+        <label xml:lang="de" text="Kommentator(in)" description="A performer contributing to a work by providing interpretation, analysis, or a discussion of the subject matter on a recording, film, or other audiovisual medium." />
+        <label xml:lang="en" text="Commentator" description="A performer contributing to a work by providing interpretation, analysis, or a discussion of the subject matter on a recording, film, or other audiovisual medium." />
+        <label xml:lang="x-miless" text="commentator" />
+      </category>
+      <category ID="mrk">
+        <label xml:lang="de" text="Markup-Ersteller(in)" description="A person or organization performing the coding of SGML, HTML, or XML markup of metadata, text, etc." />
+        <label xml:lang="en" text="Markup editor" description="A person or organization performing the coding of SGML, HTML, or XML markup of metadata, text, etc." />
+        <label xml:lang="x-miless" text="machineReadableCreator" />
+      </category>
+    </category>
+    <category ID="scr">
+      <label xml:lang="de" text="Stenograph" description="Eine Person, die ein Amanuensis und für einen Schriftsteller von Manuskripten ist. Verwenden Sie für eine Person, die Pen-Facsimiles macht, Facesimilist [FAC]." />
+      <label xml:lang="en" text="Stenographer" description="A person who is an amanuensis and for a writer of manuscripts proper. For a person who makes pen-facsimiles, use Facsimilist [fac]." />
     </category>
     <category ID="own">
-      <label xml:lang="de" text="Eigentümer" description="Eine Person oder Institution, die derzeit im Besitz des Werkes oder der Sammlung ist." />
+      <label xml:lang="de" text="Eigentümer(in)" description="Eine Person oder Institution, die derzeit im Besitz des Werkes oder der Sammlung ist." />
       <label xml:lang="en" text="Owner" description="A person or organization that currently owns an item or collection, i.e. has legal possession of a resource." />
       <label xml:lang="fr" text="Propriétaire" description="Une personne ou une institution qui possède actuellement un article ou une collection, c'est-à-dire qui a la possession légale d'une ressource." />
     </category>
@@ -270,6 +289,12 @@
         <label xml:lang="en" text="Recipient" description="Use for a person or organization receiving a resource, such as a letter, gift, award, or honor." />
         <label xml:lang="fr" text="Destinataire" description="Une personne ou une institution recevant une ressource, telle qu'une lettre, un cadeau, une récompense ou un honneur." />
         <label xml:lang="x-miless" text="recipient" />
+      </category>
+      <category ID="crp">
+        <label xml:lang="de" text="Korrespondent(in)" description="Eine Person oder Institution, die mit einer anderen Person oder Institution in Verbindung steht, z. B. durch Korrespondenz, Zusammenarbeit oder andere Formen der Kommunikation." />
+        <label xml:lang="en" text="Correspondent" description="Use for a person or organization who is in communication with another person or organization, such as through correspondence, collaboration, or other forms of communication." />
+        <label xml:lang="fr" text="Correspondant" description="Une personne ou une institution qui est en communication avec une autre personne ou institution, par exemple par correspondance, collaboration ou autres formes de communication." />
+        <label xml:lang="x-miless" text="correspondent" />
       </category>
       <category ID="asn">
         <label xml:lang="de" text="Assoziiert" description="Eine Person oder Institution, die mit einer anderen Person oder Institution verbunden ist, z. B. durch eine persönliche Beziehung, eine Mitgliedschaft oder eine Sponsoring-Beziehung." />

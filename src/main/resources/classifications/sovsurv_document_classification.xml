@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mycoreclass xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="MCRClassification.xsd" ID="sovsurv_document_classification">
+  <label xml:lang="de" text="Genre" description="Liste der Dokumenttypen" />
+  <label xml:lang="en" text="genre" description="List of document types" />
+  <label xml:lang="ru" text="Genre" description="Список типов документов" />
+  <label xml:lang="x-uri" text="https://ditav.gbv.de/api/v2/classifications/sovsurv_document_classification" />
+  <categories>
+    <category ID="interview">
+      <label xml:lang="de" text="Interview" />
+      <label xml:lang="en" text="Interview" />
+      <label xml:lang="ru" text="Интервью" />
+      <label xml:lang="x-hosts" text="standalone" />
+    </category>
+    <category ID="memoir">
+      <label xml:lang="de" text="Memoiren" />
+      <label xml:lang="en" text="Memoir" />
+      <label xml:lang="ru" text="Мемуар" />
+      <label xml:lang="x-hosts" text="standalone" />
+    </category>
+    <category ID="report">
+      <label xml:lang="de" text="Report" />
+      <label xml:lang="en" text="Report" />
+      <label xml:lang="ru" text="Отчет" />
+      <label xml:lang="x-hosts" text="standalone" />
+    </category>
+    <category ID="official">
+      <label xml:lang="de" text="Offizielles Dokument" />
+      <label xml:lang="en" text="Official Document" />
+      <label xml:lang="ru" text="Характеристика" />
+      <label xml:lang="x-hosts" text="standalone" />
+    </category>
+    <category ID="poem_or_song">
+      <label xml:lang="de" text="Gedicht oder Lied" />
+      <label xml:lang="en" text="Poem or song" />
+      <label xml:lang="ru" text="Стихотворение или песня" />
+      <label xml:lang="x-hosts" text="standalone" />
+    </category>
+    <category ID="inscription">
+      <label xml:lang="de" text="Inschrift" />
+      <label xml:lang="en" text="Inscription" />
+      <label xml:lang="ru" text="Надпись" />
+      <label xml:lang="x-hosts" text="standalone" />
+    </category>
+    <category ID="school_essay">
+      <label xml:lang="de" text="Schulaufsatz" />
+      <label xml:lang="en" text="School Essay" />
+      <label xml:lang="ru" text="Школьное эссе" />
+      <label xml:lang="x-hosts" text="standalone" />
+    </category>
+    <category ID="diary">
+      <label xml:lang="de" text="Tagebuch" />
+      <label xml:lang="en" text="Diary" />
+      <label xml:lang="ru" text="Дневник" />
+      <label xml:lang="x-hosts" text="standalone" />
+    </category>
+    <category ID="letter">
+      <label xml:lang="de" text="Brief" />
+      <label xml:lang="en" text="Letter" />
+      <label xml:lang="ru" text="Письмо" />
+      <label xml:lang="x-hosts" text="standalone" />
+    </category>
+    <category ID="propaganda_material">
+      <label xml:lang="de" text="Propaganda Material" />
+      <label xml:lang="en" text="Propaganda material" />
+      <label xml:lang="ru" text="Материал пропаганды" />
+      <label xml:lang="x-hosts" text="standalone" />
+    </category>
+  </categories>
+</mycoreclass>
