@@ -126,6 +126,13 @@
         </xsl:otherwise>
       </xsl:choose>
     </xsl:for-each>
+
+    <xsl:for-each
+      select="metadata/def.modsContainer/modsContainer/mods:mods/mods:subject/mods:topic[@authority='sovsur_keywords' and string-length(@valueURI) &gt; 0]">
+      <field name="ditav.mods.dante_metadata_link">
+        <xsl:value-of select="@valueURI"/>
+      </field>
+    </xsl:for-each>
   </xsl:template>
 
 </xsl:stylesheet>
